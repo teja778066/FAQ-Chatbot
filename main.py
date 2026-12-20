@@ -1,30 +1,30 @@
-import os
-from dotenv import load_dotenv
-from sarvamai import SarvamAI
+ print("Welcome to FAQ Chatbot!")
 
-load_dotenv()
+faqs = {
+    "hello": "Hello! How can I help you?",
+    "what is python": "Python is a programming language.",
+    "what is ai": "AI means Artificial Intelligence.",
+    "what is chatbot": "A chatbot is a program that answers questions.",
+    "thank you": "you're welcome!",
+"what is java" : "Java is a programming language.",
+"what is computer": "A computer is an electronic device.",
+"what is internet": "The internet connects computers worldwide.",
+"what is python used for": "Python is used for AI, web development and data science.",
+"who created python": "Python was created by Guido van Rossum.","what is java": "Java is a programming language.",
+"what is computer": "A computer is an electronic device.",
+"what is internet": "The internet connects computers worldwide.",
+"what is python used for": "Python is used for AI, web development and data science.",
+"who created python": "Python was created by Guido van Rossum.",
+}
+while True:
+    question = input("\nAsk your question (or type exit): ").lower()
 
-api_key = os.getenv("SARVAM_API_KEY")
+    if question == "exit":
+        print("Thank you for using FAQ Chatbot!")
+        break
 
-if not api_key:
-    print("API key not found. Check your .env file.")
-else:
-    client = SarvamAI(api_subscription_key=api_key)
+    elif question in faqs:
+        print("Bot:", faqs[question])
 
-    print("ENGLISH TO TELUGU TRANSLATOR")
-
-    text = input("Enter English text: ")
-
-    try:
-        response = client.text.translate(
-            input=text,
-            source_language_code="en-IN",
-            target_language_code="te-IN",
-            model="sarvam-translate:v1"
-        )
-
-        print("Telugu Translation:", response.translated_text)
-    except Exception as error:
-        print("Error type:", type(error).__name__)
-        print("Status code:", getattr(error, "status_code", "Not available"))
-        print("Error details:", getattr(error, "body", str(error)))
+    else:
+        print("Bot: Sorry, I don't know the answer.")
